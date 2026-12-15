@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nfc19 — NFC nedir, nasıl kullanılır?</title>
+  <meta name="description" content="NFC nedir, nasıl çalışır, dükkanlarda nerelerde kullanılır ve kendi NFC işini nasıl kurarsın? nfc19 ile adım adım.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Üst menü -->
+  <nav class="nav">
+    <div class="wrap">
+      <a href="#" class="logo">nfc<span>19</span></a>
+      <ul>
+        <li><a href="#nedir">NFC nedir</a></li>
+        <li><a href="#calisma">Nasıl çalışır</a></li>
+        <li><a href="#dukkan">Dükkanlarda</a></li>
+        <li><a href="#is-kur">Kendi işin</a></li>
+        <li><a href="#hazirla">Hazırlama</a></li>
+        <li><a href="#dene">Dene</a></li>
+        <li><a href="#sss">SSS</a></li>
+        <li><a href="#ekip">Ekip</a></li>
+      </ul>
+      <!-- gece modu düğmesi -->
+      <label class="theme" title="Gece modunu aç / kapat">
+        <input type="checkbox" id="gece" aria-label="Gece modu">
+        <span class="knob"></span>
+      </label>
+    </div>
+  </nav>
+
+  <!-- Giriş -->
+  <header class="hero">
+    <!-- hareketli renk lekeleri -->
+    <div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <h1>Dokun. Gerisi hallolur.</h1>
+      <p class="sub">Telefonu yaklaştır, menü açılsın, ödeme geçsin, yorum yazılsın.</p>
+      <div class="links">
+        <a href="#nedir" class="btn">NFC'yi tanı</a>
+        <a href="#is-kur" class="more">Kendi işini kur</a>
+      </div>
+      <p class="try">Fareyi telefonun üstüne getir, etiketi okusun.</p>
+
+      <div class="scene" aria-hidden="true">
+        <div class="tag">
+          <div class="brand">Kahve<span>.</span>Durağı</div>
+          <div class="waves"><i></i><i></i><i></i><b></b></div>
+          <div class="hint">Telefonunu buraya yaklaştır</div>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="clock"><b>09:41</b><small>Pazartesi, 14 Aralık</small></div>
+            <div class="reading"><i></i><i></i><i></i></div>
+            <div class="sheet">
+              <small>NFC etiketi</small>
+              <b>Kahve Durağı</b>
+              <p>Menüyü görmek için dokun</p>
+              <div class="open">Aç</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NFC nedir -->
+  <section id="nedir">
+    <div class="wrap">
+      <p class="eyebrow">NFC nedir?</p>
+      <h2 class="title">Kısa mesafe. <br>Büyük kolaylık.</h2>
+      <p class="lead">
+        NFC, İngilizce <strong>Near Field Communication</strong> yani “yakın alan iletişimi” demek.
+        İki cihaz birbirine birkaç santim yaklaştığında kablosuz olarak veri alışverişi yapmasını sağlar.
+        Temassız kredi kartı, toplu taşıma kartı ya da telefonla ödeme yaptıysan NFC'yi zaten kullanmışsın.
+      </p>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="num">13,56<small>MHz</small></div>
+          <p>NFC'nin çalıştığı frekans. RFID teknolojisinin bir kolu olarak geliştirildi.</p>
+        </div>
+        <div class="fact">
+          <div class="num">~4<small>cm</small></div>
+          <p>Okuma mesafesi. Bu kadar kısa olması bir eksik değil, güvenlik için bilerek böyle.</p>
+        </div>
+        <div class="fact">
+          <div class="num">0<small>pil</small></div>
+          <p>Etiketlerin pili yok. Enerjiyi okuyan telefondan alırlar, bu yüzden yıllarca dayanırlar.</p>
+        </div>
+      </div>
+
+      <div class="modes">
+        <div>
+          <h3>Kart gibi davranma</h3>
+          <p>Telefon ya da saat, temassız kartın yerine geçer. Apple Pay ve Google Pay bu modla çalışır.</p>
+        </div>
+        <div>
+          <h3>Okuma / yazma</h3>
+          <p>Telefon küçük bir etiketi okur. Etikette bir link, Wi-Fi şifresi ya da iletişim bilgisi olabilir.</p>
+        </div>
+        <div>
+          <h3>Eşler arası</h3>
+          <p>İki cihaz birbirine küçük veriler gönderir. Bluetooth eşleştirmesini başlatmak gibi işlerde kullanılır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nasıl çalışır -->
+  <section id="calisma" class="dark">
+    <div class="radar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <p class="eyebrow">Nasıl çalışır?</p>
+      <h2 class="title">Pilsiz bir etiket <br>nasıl konuşur?</h2>
+      <p class="lead">
+        Sırrı manyetik alanda. Telefon bir bobin gibi çalışır, etiketin içinde de çok ince bir anten ve
+        pirinç tanesinden küçük bir çip vardır.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Alan oluşur</h3>
+          <p>NFC açık olan telefon, arka tarafında zayıf bir manyetik alan yayar. Bu alan sadece birkaç santim etkilidir.</p>
+        </div>
+        <div class="step">
+          <h3>Etiket uyanır</h3>
+          <p>Etiketin anteni bu alana girince içinde küçük bir akım oluşur. Çip bu enerjiyle bir anlığına çalışmaya başlar.</p>
+        </div>
+        <div class="step">
+          <h3>Veri gider</h3>
+          <p>Çip, içindeki bilgiyi (örneğin bir web adresini) telefona geri gönderir. Telefon da ilgili uygulamayı açar.</p>
+        </div>
+      </div>
+
+      <p class="note-dark">
+        Bütün bu işlem saniyenin onda biri gibi bir sürede olur. Etiketteki bilgi “NDEF” denen standart bir formatta
+        saklanır. Bu sayede iPhone da Android de aynı etiketi okuyabilir.
+      </p>
+    </div>
+  </section>
+
+  <!-- Dükkanlarda kullanım -->
+  <section id="dukkan" class="alt">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Dükkanlarda NFC</p>
+        <h2 class="title">Kasadan vitrine, <br>her köşede bir işe yarar.</h2>
+        <p class="lead">
+          Küçük bir kafe de olsa, büyük bir mağaza da olsa NFC müşteriyle dükkan arasındaki adımları kısaltıyor.
+          En çok kullanılan alanlar şunlar:
+        </p>
+      </div>
+
+      <div class="bento">
+        <div class="card big blue">
+          <p class="where">Kasa</p>
+          <h3>Temassız ödeme</h3>
+          <p>POS cihazındaki NFC okuyucu, kartı ya da telefonu tanır. Şifresiz limit altındaki alışverişler birkaç saniyede biter, kuyruk kısalır.</p>
+          <p class="ex">Market, eczane, kafe, büfe</p>
+        </div>
+        <div class="card big black">
+          <p class="where">Masa</p>
+          <h3>Dokun, menüyü gör</h3>
+          <p>Masaya konan küçük bir stand, müşteriyi doğrudan dijital menüye götürür. Fiyat değişince basılı menü yeniden yaptırılmaz, sadece link güncellenir.</p>
+          <p class="ex">Restoran, kafe, nargile salonu</p>
+        </div>
+        <div class="card">
+          <p class="where">Tezgâh</p>
+          <h3>Google yorum standı</h3>
+          <p>Memnun müşteri telefonu dokundurur, yorum sayfası açılır. Yorum sayısını artırmanın en kolay yolu.</p>
+          <p class="ex">Berber, kuaför, oto yıkama</p>
+        </div>
+        <div class="card">
+          <p class="where">Duvar</p>
+          <h3>Wi-Fi'ye tek dokunuş</h3>
+          <p>Şifreyi sormaya, yazmaya gerek yok. Etiket ağ bilgisini taşır, telefon “Katıl” der.</p>
+          <p class="ex">Kafe, otel lobisi, ofis</p>
+        </div>
+        <div class="card">
+          <p class="where">Kasa yanı</p>
+          <h3>Sadakat kartı</h3>
+          <p>Kâğıt damga kartı yerine dijital kart. Her alışverişte dokun, puan otomatik eklensin.</p>
+          <p class="ex">Kahveci, fırın, dönerci</p>
+        </div>
+        <div class="card">
+          <p class="where">Raf</p>
+          <h3>Ürün bilgisi</h3>
+          <p>Raftaki ürüne dokununca içerik, kullanım videosu ya da yorumlar çıkar. Satıcıya yük azalır.</p>
+          <p class="ex">Kozmetik, elektronik, şarap</p>
+        </div>
+        <div class="card">
+          <p class="where">Vitrin</p>
+          <h3>Kapalıyken bile satış</h3>
+          <p>Cama yapıştırılan etiket, dükkan kapalıyken de Instagram sayfasına ya da online mağazaya yönlendirir.</p>
+          <p class="ex">Butik, çiçekçi, galeri</p>
+        </div>
+        <div class="card">
+          <p class="where">Depo</p>
+          <h3>Stok takibi</h3>
+          <p>Ürün ve kolilere yerleştirilen etiketlerle sayım hızlanır, hangi ürünün nerede olduğu kaydedilir.</p>
+          <p class="ex">Giyim mağazası, toptancı</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NFC ve QR -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Karşılaştırma</p>
+      <h2 class="title">NFC mi, QR kod mu?</h2>
+      <p class="lead">İkisi de müşteriyi bir linke götürür ama kullanımı farklı. Çoğu dükkan ikisini birlikte kullanıyor: standın üstünde NFC, altında QR.</p>
+
+      <table class="compare">
+        <thead>
+          <tr>
+            <th></th>
+            <th>NFC</th>
+            <th>QR kod</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Kullanımı</th>
+            <td>Telefonu yaklaştırmak yeter</td>
+            <td>Kamerayı açıp kodu çerçeveye almak gerekir</td>
+          </tr>
+          <tr>
+            <th>Karanlıkta</th>
+            <td>Sorunsuz çalışır</td>
+            <td>Işık yetersizse okunmayabilir</td>
+          </tr>
+          <tr>
+            <th>Maliyet</th>
+            <td>Etiket başına küçük bir maliyet var</td>
+            <td>Neredeyse bedava, sadece baskı</td>
+          </tr>
+          <tr>
+            <th>Telefon uyumu</th>
+            <td>NFC'si olan telefonlar (yenilerin çoğunda var)</td>
+            <td>Kamerası olan her telefon</td>
+          </tr>
+          <tr>
+            <th>Görünüm</th>
+            <td>Gizlenebilir, tasarımı bozmaz</td>
+            <td>Kod görünür olmak zorunda</td>
+          </tr>
+          <tr>
+            <th>Güncelleme</th>
+            <td>Etiket yeniden yazılabilir</td>
+            <td>Dinamik QR kullanılmadıysa yeniden basılır</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Kendi işini kur -->
+  <section id="is-kur" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Kendi NFC işin</p>
+      <h2 class="title">Küçük sermaye. <br>Gerçek bir iş.</h2>
+      <p class="lead">
+        NFC ürünleri satmak için fabrika gerekmiyor. Boş etiketleri alıp bir tasarımla birleştiriyorsun,
+        programlıyorsun ve hazır ürün olarak satıyorsun. Bir telefonla başlanabilecek bir iş.
+      </p>
+
+      <div class="biz">
+        <ol>
+          <li>
+            <h3>Ne satacağına karar ver</h3>
+            <p>Her şeyi birden yapmaya çalışma. Sadece Google yorum standı ya da sadece dijital kartvizit gibi tek bir ürünle başla.</p>
+          </li>
+          <li>
+            <h3>Hedef müşterini seç</h3>
+            <p>Kafeler, berberler, emlakçılar, diş klinikleri... Çevrendeki esnafla konuş, neye ihtiyaçları olduğunu sor.</p>
+          </li>
+          <li>
+            <h3>Boş etiket ve malzeme bul</h3>
+            <p>NFC etiketlerini toptan satan sitelerden ya da yerel tedarikçilerden alabilirsin. Önce küçük bir deneme siparişi ver, kaliteyi gör.</p>
+          </li>
+          <li>
+            <h3>Tasarımı hazırla</h3>
+            <p>Kart, akrilik stand ya da ahşap plaka üzerine dükkanın logosu ve “Telefonunu yaklaştır” yazısı. Baskıyı matbaada ya da lazer kesimciye yaptırabilirsin.</p>
+          </li>
+          <li>
+            <h3>Programla ve test et</h3>
+            <p>Her etiketi telefonla yaz, sonra hem iPhone hem Android ile dene. Müşteriye çalışmayan ürün gitmemeli.</p>
+          </li>
+          <li>
+            <h3>Satışa çık</h3>
+            <p>Instagram sayfası aç, örnek videolar çek, esnafı tek tek ziyaret et. İlk müşterilere küçük indirim yapmak referans kazandırır.</p>
+          </li>
+        </ol>
+
+        <div>
+          <div class="side">
+            <h3>Hangi çipi almalıyım?</h3>
+            <table class="chips">
+              <thead>
+                <tr>
+                  <th>Çip</th>
+                  <th>Hafıza</th>
+                  <th>Ne için uygun</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>NTAG213</td>
+                  <td>144 bayt</td>
+                  <td>Kısa link, yorum standı</td>
+                </tr>
+                <tr>
+                  <td>NTAG215</td>
+                  <td>504 bayt</td>
+                  <td>Uzun link, Wi-Fi bilgisi</td>
+                </tr>
+                <tr>
+                  <td>NTAG216</td>
+                  <td>888 bayt</td>
+                  <td>Kartvizit (vCard), çoklu kayıt</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="side">
+            <h3>Satılabilecek ürünler</h3>
+            <ul class="products">
+              <li><b>Dijital kartvizit</b><span>PVC ya da metal kart</span></li>
+              <li><b>Yorum standı</b><span>Akrilik, tezgâh üstü</span></li>
+              <li><b>Masa menü standı</b><span>Restoran ve kafeler</span></li>
+              <li><b>Wi-Fi plakası</b><span>Duvara ya da tezgâha</span></li>
+              <li><b>Sosyal medya anahtarlığı</b><span>Instagram, TikTok</span></li>
+              <li><b>Evcil hayvan künyesi</b><span>Sahibinin iletişim bilgisi</span></li>
+            </ul>
+          </div>
+
+          <div class="cost">
+            <h3>Fiyatı nasıl belirlerim?</h3>
+            <p>Tek bir ürünün maliyetini çıkar, üstüne emeğini ve kârını ekle.</p>
+            <p class="formula">Etiket + baskı/malzeme + kargo + paketleme + emek = <b>maliyet</b></p>
+            <p>Esnafa satarken sadece etiketi değil, “daha fazla yorum” ya da “daha hızlı servis” sonucunu sattığını unutma.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fotoğrafları img klasörüne urun1.jpg, urun2.jpg, urun3.jpg adıyla koyun -->
+      <div class="gallery">
+        <figure>
+          <div class="photo p1"></div>
+          <figcaption><b>Dijital kartvizit</b><span>Kart telefona değince iletişim bilgileri rehbere kaydedilir.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo p2"></div>
+          <figcaption><b>Google yorum standı</b><span>Tezgâhın üstünde durur, müşteriyi yorum sayfasına götürür.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo p3"></div>
+          <figcaption><b>Wi-Fi etiketi</b><span>Telefonu yaklaştıran misafir şifre yazmadan ağa bağlanır.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hazırlama rehberi -->
+  <section id="hazirla">
+    <div class="wrap">
+      <p class="eyebrow">Adım adım</p>
+      <h2 class="title">Bir NFC etiketini <br>nasıl hazırlarsın?</h2>
+      <p class="lead">Boş bir etiketi, bir telefon ve ücretsiz bir uygulamayla beş dakikada hazır hale getirebilirsin.</p>
+
+      <div class="guide">
+        <div class="mini-phone" aria-hidden="true">
+          <div class="mini-screen">
+            <h4>Yaz</h4>
+            <p class="label">Kayıtlar</p>
+            <div class="group">
+              <div>URL <span>kahvedurag.com/menu</span></div>
+            </div>
+            <p class="label">Etiket</p>
+            <div class="group">
+              <div>Tür <span>NTAG215</span></div>
+              <div>Boyut <span>36 / 504 bayt</span></div>
+              <div>Kilitli <span>Hayır</span></div>
+            </div>
+            <div class="write-btn">Yaz / 36 bayt</div>
+            <p class="ready">Etiketi telefonun arkasına yaklaştır</p>
+          </div>
+        </div>
+
+        <ol class="howto">
+          <li>
+            <h3>Telefonunu kontrol et</h3>
+            <p>Android'de Ayarlar'dan NFC'yi aç. iPhone'larda NFC her zaman açıktır; iPhone 7 ve sonrası uygulama ile etiket yazabilir, iPhone XS ve sonrası etiketi arka planda kendiliğinden okur.</p>
+          </li>
+          <li>
+            <h3>Bir NFC yazma uygulaması indir</h3>
+            <p>App Store ve Google Play'de ücretsiz uygulamalar var. En çok bilineni <b>NFC Tools</b>. Uygulamayı aç ve “Yaz” sekmesine geç.</p>
+          </li>
+          <li>
+            <h3>Kayıt ekle</h3>
+            <p>“Kayıt ekle” deyip etikete ne yazacağını seç:</p>
+            <ul>
+              <li><code>URL</code> menü, Instagram, Google yorum linki</li>
+              <li><code>Wi-Fi</code> ağ adı ve şifre</li>
+              <li><code>Kişi</code> dijital kartvizit bilgileri</li>
+              <li><code>Metin</code> kısa bir not</li>
+            </ul>
+          </li>
+          <li>
+            <h3>Etiketi telefona yaklaştır</h3>
+            <p>“Yaz” butonuna bas ve etiketi telefonun NFC antenine yaklaştır. iPhone'da anten üst kısımda, çoğu Android telefonda ise arka yüzün ortasındadır. Titreşim gelince yazma tamamdır.</p>
+          </li>
+          <li>
+            <h3>Test et</h3>
+            <p>Uygulamayı kapat, ekranı aç ve etiketi tekrar yaklaştır. Link açılıyorsa her şey yolunda. Mümkünse başka marka bir telefonla da dene.</p>
+          </li>
+          <li>
+            <h3>İstersen kilitle</h3>
+            <p>Etiketi müşteriye vermeden önce kilitlersen kimse içeriğini değiştiremez.</p>
+            <p class="warn">Kilitleme geri alınamaz. Kilitlenen etiket bir daha yazılamaz, o yüzden linkin doğru olduğundan emin ol. Linki sonradan değiştirmek istiyorsan etikete kendi sitendeki bir yönlendirme adresini yaz.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Canlı deneme -->
+  <section id="dene" class="alt">
+    <div class="wrap demo">
+      <div class="demo-tag" aria-hidden="true">
+        <strong>nfc<span>19</span></strong>
+        <small>Telefonunu yaklaştır</small>
+      </div>
+      <div>
+        <p class="eyebrow">Canlı deneme</p>
+        <h2 class="title">Bu sayfayı bir <br>etiketle açtın mı?</h2>
+        <p class="lead">Sunumda elden ele dolaşan küçük etikete bu sitenin adresi yazılı. Yukarıda anlattığımız adımların hepsini o etiketi hazırlarken biz de yaptık.</p>
+        <ol>
+          <li>Telefonunun ekranını aç.</li>
+          <li>Telefonun arkasını etikete yaklaştır.</li>
+          <li>Çıkan bildirime dokun, nfc19 açılsın.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  <section id="sss">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Sıkça sorulanlar</p>
+        <h2 class="title">Aklına takılanlar.</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>NFC güvenli mi?</summary>
+          <p>Çok kısa mesafede çalıştığı için birinin uzaktan bilgini okuması oldukça zor. Temassız ödemelerde ayrıca kart bilgisi şifrelenir ve her işlemde tek kullanımlık bir kod üretilir. Bilinmeyen yerlerdeki etiketlere ise dikkatli dokunmak iyi bir alışkanlık.</p>
+        </details>
+        <details>
+          <summary>Her telefon NFC okuyabilir mi?</summary>
+          <p>Son yıllarda çıkan akıllı telefonların büyük çoğunluğunda NFC var. Bazı uygun fiyatlı modellerde olmayabilir. Bu yüzden standlara yedek olarak QR kod da eklemek mantıklı.</p>
+        </details>
+        <details>
+          <summary>Etiketin pili biter mi?</summary>
+          <p>Etiketlerin pili yok. Enerjiyi okuyan cihazdan aldıkları için fiziksel olarak zarar görmedikleri sürece yıllarca çalışırlar.</p>
+        </details>
+        <details>
+          <summary>Etiketi metal bir yüzeye yapıştırabilir miyim?</summary>
+          <p>Normal etiketler metal üzerinde düzgün çalışmaz, çünkü metal manyetik alanı bozar. Metal yüzeyler için “anti-metal” ya da “on-metal” diye satılan özel etiketleri kullanmalısın.</p>
+        </details>
+        <details>
+          <summary>Etiketteki bilgiyi sonradan değiştirebilir miyim?</summary>
+          <p>Kilitlemediysen evet, istediğin kadar yeniden yazabilirsin. Kilitlediysen değiştiremezsin. Bu yüzden etikete kendi kontrolündeki bir adresi yazıp yönlendirmeyi oradan değiştirmek en esnek yöntem.</p>
+        </details>
+        <details>
+          <summary>NFC işini kurmak için şirket gerekir mi?</summary>
+          <p>Deneme aşamasında birkaç ürün yapıp çevrene satabilirsin. Düzenli satış yapmaya başladığında ise vergi kaydı gerekir. Bu konuda bir mali müşavirden bilgi almak en doğrusu.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ekip: isimleri ve görevleri kendinize göre değiştirin -->
+  <section id="ekip" class="alt">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Ekip</p>
+        <h2 class="title">Bu siteyi hazırlayanlar.</h2>
+      </div>
+      <div class="team">
+        <div class="member">
+          <div class="avatar">AS</div>
+          <b>Ad Soyad</b>
+          <span>Araştırma ve içerik</span>
+        </div>
+        <div class="member">
+          <div class="avatar">AS</div>
+          <b>Ad Soyad</b>
+          <span>Sayfa yapısı (HTML)</span>
+        </div>
+        <div class="member">
+          <div class="avatar">AS</div>
+          <b>Ad Soyad</b>
+          <span>Tasarım (CSS)</span>
+        </div>
+        <div class="member">
+          <div class="avatar">AS</div>
+          <b>Ad Soyad</b>
+          <span>Canlı gösteri ve sunum</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kaynakça -->
+  <section id="kaynakca">
+    <div class="wrap">
+      <p class="eyebrow">Kaynakça</p>
+      <h2 class="title">Bilgileri nereden aldık?</h2>
+      <ul class="sources">
+        <li><a href="https://nfc-forum.org/" target="_blank" rel="noopener">NFC Forum</a><span>NFC standartları ve NDEF formatı</span></li>
+        <li><a href="https://www.nxp.com/products/NTAG213_215_216" target="_blank" rel="noopener">NXP: NTAG213/215/216</a><span>Çiplerin hafıza kapasiteleri</span></li>
+        <li><a href="https://developer.apple.com/documentation/corenfc" target="_blank" rel="noopener">Apple Developer: Core NFC</a><span>iPhone'da NFC okuma ve yazma</span></li>
+        <li><a href="https://developer.android.com/develop/connectivity/nfc" target="_blank" rel="noopener">Android Developers: NFC</a><span>Android'de NFC'nin çalışması</span></li>
+        <li><a href="https://www.wakdev.com/en/" target="_blank" rel="noopener">wakdev: NFC Tools</a><span>Etiket yazma uygulaması</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kapanış -->
+  <section class="end dark">
+    <div class="radar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <h2>Bir dokunuş. <br><span>Bir sürü fırsat.</span></h2>
+      <p class="lead">Bir etiket al, bir link yaz ve kendi telefonunla dene. İlk adım gerçekten bu kadar basit.</p>
+      <a href="#hazirla" class="btn">Hemen dene</a>
+    </div>
+  </section>
+
+  <!-- Alt bilgi -->
+  <footer>
+    <div class="wrap">
+      <div class="notes">
+        <p>Bu site NFC teknolojisini tanıtmak amacıyla hazırlanmış bir öğrenci projesidir. Sitede adı geçen uygulama ve markalar sahiplerine aittir.</p>
+        <p>Okuma mesafesi ve telefon uyumluluğu, cihaz modeline ve etiket türüne göre değişebilir.</p>
+      </div>
+      <div class="bottom">
+        <span>© 2026 nfc19. Tüm hakları saklıdır.</span>
+        <span><a href="#nedir">NFC nedir</a> · <a href="#is-kur">Kendi işin</a> · <a href="#ekip">Ekip</a> · <a href="#kaynakca">Kaynakça</a></span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
