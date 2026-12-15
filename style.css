@@ -1004,6 +1004,31 @@ footer a {
   color: var(--muted);
 }
 
+footer .social {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+footer .social-title {
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+footer .social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+footer .social a:hover {
+  color: var(--blue-link);
+}
+
 /* ---------- Mobil / tablet ---------- */
 
 @media (max-width: 1000px) {
@@ -1282,29 +1307,6 @@ footer a {
   margin-top: 4px;
 }
 
-/* ---------- Kaynakça ---------- */
-
-.sources {
-  list-style: none;
-  margin-top: 40px;
-  border-top: 1px solid var(--line);
-}
-
-.sources li {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: 16px;
-}
-
-.sources li span {
-  color: var(--muted);
-  font-size: 14px;
-  text-align: right;
-}
-
 @media (max-width: 900px) {
   .demo {
     grid-template-columns: 1fr;
@@ -1326,15 +1328,6 @@ footer a {
 
   .demo-tag {
     max-width: 260px;
-  }
-
-  .sources li {
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .sources li span {
-    text-align: left;
   }
 }
 
